@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProShop Detailing Center — Tu Auto. Nuestra Obsesión. · Montevideo</title>
+<meta name="description" content="No detallamos. Perfeccionamos. PPF STEK, Ceramic Coating GYEON, Window Tinting y Vehicle Storage en Montevideo. 350+ vehículos, 8+ años de excelencia.">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Clash Display: premium geometric for headings -->
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet">
+<!-- Plus Jakarta Sans: refined modern for body -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ─────────────────────────────────────────── */
+:root{
+  --bg:#040404;--s1:#0a0a0a;--s2:#111;--s3:#161616;
+  --border:#1c1c1c;--border2:#282828;
+  --gold:#D0D0D0;--gold-l:#F0F0F0;--gold-d:#909090;
+  --gold-glow:rgba(208,208,208,.10);--gold-glow2:rgba(208,208,208,.05);
+  --white:#fff;--g300:#ccc;--g500:#888;--g700:#444;
+  --font-d:'Clash Display','Plus Jakarta Sans',sans-serif;
+  --font-b:'Plus Jakarta Sans',sans-serif;
+  --font:var(--font-b);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-in-out:cubic-bezier(.87,0,.13,1);
+  --ease-spring:cubic-bezier(0.32,0.72,0,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);background:var(--bg);color:var(--white);
+  line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  cursor:none;
+}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button{font-family:var(--font);cursor:none}
+
+/* ── CURSOR ─────────────────────────────────────────── */
+#cur{
+  position:fixed;width:8px;height:8px;background:var(--gold);
+  border-radius:50%;pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);transition:width .25s,height .25s;
+  mix-blend-mode:screen;
+}
+#cur-ring{
+  position:fixed;width:40px;height:40px;
+  border:1px solid rgba(208,208,208,.4);border-radius:50%;
+  pointer-events:none;z-index:9998;transform:translate(-50%,-50%);
+}
+body:hover #cur{opacity:1}
+
+/* ── LOADER ─────────────────────────────────────────── */
+#loader{
+  position:fixed;inset:0;background:var(--bg);z-index:10000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;
+}
+.l-logo{font-size:2rem;font-weight:900;letter-spacing:-.03em;text-transform:uppercase}
+.l-logo span{color:var(--gold)}
+.l-bar{width:200px;height:1px;background:var(--border2);position:relative;overflow:hidden}
+.l-prog{position:absolute;top:0;left:0;height:100%;background:var(--gold);width:0}
+
+/* ── PARTICLE CANVAS ─────────────────────────────────── */
+#pc{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ── NOISE OVERLAY ───────────────────────────────────── */
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity:.025;pointer-events:none;z-index:1;
+}
+
+/* ── NAV ─────────────────────────────────────────────── */
+nav{
+  position:fixed;top:20px;left:50%;transform:translateX(-50%);
+  width:calc(100% - 40px);max-width:1160px;
+  background:rgba(4,4,4,.72);backdrop-filter:blur(28px) saturate(160%);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:100px;
+  outline:1px solid rgba(255,255,255,.03);outline-offset:2px;
+  box-shadow:0 8px 32px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.06);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 8px 0 24px;height:56px;z-index:1000;
+  transition:background .4s var(--ease-spring),box-shadow .4s;
+}
+nav.solid{background:rgba(4,4,4,.94);box-shadow:0 12px 40px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.04)}
+.n-logo{display:flex;align-items:center}
+.nav-logo-img{height:38px;width:auto;object-fit:contain;filter:drop-shadow(0 0 6px rgba(255,255,255,.08));}
+.n-links{display:flex;align-items:center;gap:32px;list-style:none}
+.n-links a{font-size:.78rem;font-weight:500;color:var(--g500);letter-spacing:.08em;text-transform:uppercase;transition:color .2s}
+.n-links a:hover{color:var(--white)}
+.n-cta{
+  background:var(--gold);color:#080808;
+  padding:9px 18px 9px 18px;border-radius:100px;
+  font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  transition:background .3s var(--ease-spring),transform .3s var(--ease-spring),box-shadow .3s;
+  display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 2px 12px rgba(208,208,208,.15);
+}
+.n-cta:hover{background:var(--gold-l);transform:translateY(-1px);box-shadow:0 4px 20px rgba(208,208,208,.28)}
+.n-ham{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:8px;position:relative;width:36px;height:36px;align-items:center;justify-content:center}
+.n-ham span{
+  width:20px;height:1.5px;background:var(--white);border-radius:2px;
+  display:block;position:absolute;
+  transition:transform .4s var(--ease-spring),opacity .3s,top .4s var(--ease-spring);
+}
+.n-ham span:nth-child(1){top:10px}
+.n-ham span:nth-child(2){top:17px}
+.n-ham span:nth-child(3){top:24px}
+.n-ham.open span:nth-child(1){transform:rotate(45deg);top:17px}
+.n-ham.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.n-ham.open span:nth-child(3){transform:rotate(-45deg);top:17px}
+
+/* ── MESH ORBS (Ethereal Glass per high-end-visual-design) */
+.orb{
+  position:absolute;border-radius:50%;
+  filter:blur(80px);pointer-events:none;z-index:0;
+}
+.orb-1{
+  width:600px;height:600px;top:-100px;left:-80px;
+  background:radial-gradient(circle,rgba(208,208,208,.055) 0%,transparent 70%);
+}
+.orb-2{
+  width:400px;height:400px;bottom:10%;right:5%;
+  background:radial-gradient(circle,rgba(200,200,200,.04) 0%,transparent 70%);
+}
+.orb-3{
+  width:300px;height:300px;top:40%;right:40%;
+  background:radial-gradient(circle,rgba(255,255,255,.025) 0%,transparent 70%);
+}
+
+/* ── HERO ─────────────────────────────────────────────── */
+#hero{
+  position:relative;z-index:2;min-height:100svh;
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;
+  padding:0 6vw;gap:60px;overflow:hidden;
+}
+.h-left{padding-top:60px}
+.h-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-b);
+  font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--g500);margin-bottom:28px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:100px;padding:6px 14px 6px 10px;
+}
+.h-eyebrow::before{
+  content:'';width:5px;height:5px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 8px rgba(208,208,208,.5);
+  flex-shrink:0;
+}
+.h-h1{
+  font-family:var(--font-d);
+  font-size:clamp(4rem,6.8vw,6.4rem);font-weight:700;
+  letter-spacing:-.05em;line-height:.96;text-transform:uppercase;
+  margin-bottom:32px;
+}
+.h-h1 em{font-style:normal;color:var(--gold)}
+.h-h1 .img-inline{
+  display:inline-block;width:clamp(80px,7vw,110px);height:clamp(36px,3vw,48px);
+  border-radius:100px;vertical-align:middle;
+  background:url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=400&auto=format&q=80') center/cover;
+  margin:0 8px;position:relative;top:-4px;
+  border:1px solid rgba(208,208,208,.3);
+  filter:grayscale(30%) contrast(1.1);
+}
+.h-tagline{
+  font-size:1.15rem;font-weight:700;color:var(--gold-l);
+  letter-spacing:-.01em;margin-bottom:12px;
+  font-style:italic;
+}
+.h-sub{
+  font-size:.95rem;color:var(--g500);line-height:1.75;max-width:440px;margin-bottom:44px;
+}
+.h-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn-g{
+  background:var(--gold);color:#080808;
+  padding:12px 12px 12px 22px;
+  border-radius:100px;
+  font-family:var(--font-b);
+  font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:10px;
+  transition:background .35s var(--ease-spring),transform .35s var(--ease-spring),box-shadow .35s;
+  box-shadow:0 4px 28px rgba(208,208,208,.12);border:none;
+  position:relative;overflow:hidden;
+}
+.btn-g:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:0 10px 36px rgba(208,208,208,.25)}
+.btn-g:active{transform:scale(.97)}
+/* Button-in-Button trailing icon */
+.btn-g .btn-icon{
+  width:32px;height:32px;border-radius:50%;
+  background:rgba(0,0,0,.12);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:transform .35s var(--ease-spring),background .3s;
+}
+.btn-g:hover .btn-icon{transform:translate(2px,-2px) scale(1.08);background:rgba(0,0,0,.18)}
+.btn-o{
+  border:1px solid rgba(255,255,255,.1);color:var(--g500);
+  padding:12px 22px;border-radius:100px;
+  font-family:var(--font-b);
+  font-weight:600;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:border-color .35s var(--ease-spring),color .35s,transform .35s var(--ease-spring),background .35s;
+  background:rgba(255,255,255,.03);
+}
+.btn-o:hover{border-color:rgba(208,208,208,.3);color:var(--white);transform:translateY(-2px);background:rgba(255,255,255,.06)}
+.h-right{
+  position:relative;
+  /* Double-Bezel outer shell */
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:32px;
+  padding:3px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 32px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.02);
+}
+/* Double-Bezel inner core */
+.h-right-inner{
+  position:relative;height:78vh;
+  border-radius:calc(32px - 3px);overflow:hidden;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.1);
+}
+.h-img{
+  width:100%;height:100%;
+  background:url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200&auto=format&q=80') center/cover;
+  filter:grayscale(20%) contrast(1.05);
+  transform:scale(1.05);
+  transition:transform 8s linear;
+}
+.h-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(105deg,var(--bg) 0%,transparent 40%),
+             linear-gradient(0deg,var(--bg) 0%,transparent 30%);
+}
+.h-img-badge{
+  position:absolute;bottom:28px;right:28px;
+  background:rgba(4,4,4,.8);backdrop-filter:blur(12px);
+  border:1px solid var(--border2);border-radius:12px;
+  padding:14px 20px;display:flex;flex-direction:column;gap:2px;
+}
+.h-img-badge strong{font-size:1.4rem;font-weight:900;color:var(--gold);letter-spacing:-.02em}
+.h-img-badge span{font-size:.72rem;color:var(--g500);letter-spacing:.08em;text-transform:uppercase}
+.h-scroll-hint{
+  position:absolute;bottom:32px;left:6vw;z-index:3;
+  display:flex;align-items:center;gap:12px;
+  font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--g700);
+}
+.h-scroll-line{width:48px;height:1px;background:var(--g700);position:relative;overflow:hidden}
+.h-scroll-line::after{
+  content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:var(--gold);animation:scan 2.5s infinite;
+}
+@keyframes scan{to{left:100%}}
+
+/* ── HORIZONTAL SCROLL ───────────────────────────────── */
+#h-scroll{height:500vh;position:relative;z-index:2}
+.h-sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+.h-track{display:flex;width:400vw;height:100%;will-change:transform;backface-visibility:hidden}
+.h-panel{
+  width:100vw;height:100%;flex-shrink:0;
+  display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;
+}
+.h-panel-num{
+  position:absolute;top:40px;left:6vw;
+  font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--g700);z-index:2;
+}
+.h-panel-content{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:80px 6vw;position:relative;z-index:2;
+}
+.h-panel-tag{
+  display:inline-block;background:var(--gold-glow);
+  border:1px solid rgba(208,208,208,.2);color:var(--gold);
+  font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  padding:5px 14px;border-radius:100px;margin-bottom:20px;align-self:flex-start;
+}
+.h-panel-title{
+  font-size:clamp(2.8rem,4.5vw,4.2rem);font-weight:900;
+  letter-spacing:-.04em;line-height:1.0;text-transform:uppercase;
+  margin-bottom:16px;
+}
+.h-panel-title em{font-style:normal;color:var(--gold)}
+.h-panel-claim{
+  font-size:1.05rem;color:var(--gold-l);font-weight:500;
+  font-style:italic;margin-bottom:28px;
+}
+.h-panel-list{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:36px}
+.h-panel-list li{
+  display:flex;align-items:flex-start;gap:14px;
+  font-size:.9rem;color:var(--g300);line-height:1.5;
+}
+.h-panel-list li::before{
+  content:'';width:5px;height:5px;border-radius:50%;background:var(--gold);
+  flex-shrink:0;margin-top:8px;
+}
+.h-panel-img{position:relative;overflow:hidden}
+.h-panel-img img{
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(15%) contrast(1.05);
+}
+.h-panel-img-ov{position:absolute;inset:0}
+
+/* Panel-specific gradients */
+.p1 .h-panel-img-ov{background:linear-gradient(90deg,var(--bg) 0%,transparent 50%)}
+.p2 .h-panel-content{order:2}.p2 .h-panel-img{order:1}
+.p2 .h-panel-img-ov{background:linear-gradient(-90deg,var(--bg) 0%,transparent 50%)}
+.p3 .h-panel-img-ov{background:linear-gradient(90deg,var(--bg) 0%,transparent 50%)}
+.p4 .h-panel-content{order:2}.p4 .h-panel-img{order:1}
+.p4 .h-panel-img-ov{background:linear-gradient(-90deg,var(--bg) 0%,transparent 50%)}
+.p1{background:linear-gradient(135deg,#04040f 0%,var(--bg) 100%)}
+.p2{background:linear-gradient(135deg,#040a04 0%,var(--bg) 100%)}
+.p3{background:linear-gradient(135deg,#080408 0%,var(--bg) 100%)}
+.p4{background:linear-gradient(135deg,#040808 0%,var(--bg) 100%)}
+
+/* ── PROGRESS DOTS ────────────────────────────────────── */
+.h-dots{
+  position:fixed;bottom:32px;left:50%;transform:translateX(-50%);
+  display:flex;gap:8px;z-index:100;
+  opacity:0;transition:opacity .4s;
+  pointer-events:none;
+}
+.h-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--g700);
+  transition:background .3s,transform .3s;
+}
+.h-dot.active{background:var(--gold);transform:scale(1.3)}
+
+/* ── STATS ────────────────────────────────────────────── */
+#stats{
+  position:relative;z-index:2;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  background:var(--s1);
+}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.stat{
+  padding:52px 40px;border-right:1px solid var(--border);
+  display:flex;flex-direction:column;gap:8px;
+  transition:background .3s;
+}
+.stat:last-child{border-right:none}
+.stat:hover{background:var(--s2)}
+.stat-n{
+  font-size:clamp(2.8rem,4vw,3.8rem);font-weight:900;
+  letter-spacing:-.04em;color:var(--gold);line-height:1;
+}
+.stat-l{font-size:.75rem;font-weight:500;color:var(--g500);letter-spacing:.12em;text-transform:uppercase}
+
+/* ── SECTION SHARED ───────────────────────────────────── */
+.s-wrap{max-width:1200px;margin:0 auto;padding:0 6vw}
+.s-label{
+  font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);display:flex;align-items:center;gap:10px;margin-bottom:16px;
+}
+.s-label::before{content:'';width:20px;height:1px;background:var(--gold)}
+.s-title{
+  font-size:clamp(2.8rem,4.5vw,4rem);font-weight:900;
+  letter-spacing:-.04em;line-height:1.05;text-transform:uppercase;
+}
+.s-sub{font-size:1rem;color:var(--g500);line-height:1.75;max-width:520px}
+.s-head{margin-bottom:72px}
+
+/* ── PPF DEEP DIVE ────────────────────────────────────── */
+#ppf{
+  position:relative;z-index:2;
+  padding:120px 0;overflow:hidden;
+}
+.ppf-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 80% at 80% 50%,rgba(208,208,208,.05) 0%,transparent 70%),
+             var(--bg);
+}
+.ppf-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;
+}
+.ppf-sticky{position:sticky;top:120px}
+.ppf-giant{
+  font-size:clamp(4rem,7vw,7rem);font-weight:900;
+  letter-spacing:-.05em;line-height:.95;text-transform:uppercase;
+  margin-bottom:24px;
+}
+.ppf-giant span{color:var(--gold)}
+.ppf-brand{
+  display:flex;align-items:center;gap:12px;
+  background:var(--gold-glow);border:1px solid rgba(208,208,208,.15);
+  border-radius:12px;padding:16px 20px;margin-bottom:28px;align-self:flex-start;
+  width:fit-content;
+}
+.ppf-brand-icon{
+  width:36px;height:36px;background:var(--gold);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.ppf-brand-icon svg{width:20px;height:20px;fill:#000}
+.ppf-brand-text strong{display:block;font-size:.85rem;font-weight:700;color:var(--white)}
+.ppf-brand-text span{font-size:.72rem;color:var(--g500);letter-spacing:.08em;text-transform:uppercase}
+.ppf-desc{font-size:1rem;color:var(--g500);line-height:1.8;margin-bottom:36px}
+.ppf-scroll-content{display:flex;flex-direction:column;gap:40px}
+.ppf-block{
+  /* Double-Bezel outer shell */
+  background:rgba(255,255,255,.025);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:20px;padding:3px;
+  transition:border-color .4s var(--ease-spring),transform .4s var(--ease-spring);
+  outline:1px solid rgba(255,255,255,.03);outline-offset:3px;
+}
+.ppf-block:hover{border-color:rgba(208,208,208,.18);transform:translateX(6px)}
+/* Double-Bezel inner core */
+.ppf-block > *:first-child:not(h4){padding-top:28px}
+.ppf-block{padding:28px 32px;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.07),0 4px 24px rgba(0,0,0,.45);
+}
+.ppf-block h4{
+  font-family:var(--font-d);
+  font-size:1.1rem;font-weight:600;letter-spacing:-.01em;
+  margin-bottom:12px;display:flex;align-items:center;gap:10px;
+}
+.ppf-block h4::before{
+  content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;
+}
+.ppf-block h4{
+  font-size:1.1rem;font-weight:700;letter-spacing:-.01em;
+  margin-bottom:12px;display:flex;align-items:center;gap:10px;
+}
+.ppf-block h4::before{
+  content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;
+}
+.ppf-block p{font-size:.88rem;color:var(--g500);line-height:1.7}
+.ppf-tiers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px}
+.ppf-tier{
+  background:var(--s2);border:1px solid var(--border);border-radius:10px;
+  padding:16px;text-align:center;transition:border-color .3s;
+}
+.ppf-tier:hover{border-color:rgba(208,208,208,.3)}
+.ppf-tier.featured{
+  background:var(--gold-glow);border-color:rgba(208,208,208,.3);
+}
+.ppf-tier strong{display:block;font-size:.82rem;font-weight:700;color:var(--white);margin-bottom:4px}
+.ppf-tier span{font-size:.72rem;color:var(--g500)}
+.ppf-tier.featured span{color:var(--gold)}
+
+/* ── PROCESS / STACKING CARDS ─────────────────────────── */
+#process{
+  position:relative;z-index:2;
+  padding:120px 0;background:var(--s1);
+  border-top:1px solid var(--border);
+}
+.stack-wrap{position:relative;height:600px}
+.stack-card{
+  position:sticky;top:100px;
+  background:var(--s2);border:1px solid var(--border);border-radius:20px;
+  padding:40px 48px;max-width:780px;margin:0 auto;
+  display:flex;align-items:flex-start;gap:32px;
+}
+.stack-num{
+  font-size:3.5rem;font-weight:900;letter-spacing:-.04em;
+  color:var(--gold);line-height:1;flex-shrink:0;min-width:60px;
+}
+.stack-body h4{
+  font-size:1.3rem;font-weight:700;letter-spacing:-.02em;margin-bottom:10px;
+}
+.stack-body p{font-size:.9rem;color:var(--g500);line-height:1.7}
+
+/* ── VEHICLE STORAGE ──────────────────────────────────── */
+#storage{
+  position:relative;z-index:2;padding:120px 0;overflow:hidden;
+}
+.storage-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 20% 50%,rgba(208,208,208,.04) 0%,transparent 70%),
+             var(--bg);
+}
+.storage-hero{
+  position:relative;height:60vh;border-radius:24px;overflow:hidden;
+  margin-bottom:80px;
+}
+.storage-hero img{
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(30%) contrast(1.1) brightness(.7);
+}
+.storage-hero-ov{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 40%,var(--bg) 100%),
+             linear-gradient(90deg,rgba(4,4,4,.8) 0%,transparent 60%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:48px;
+}
+.storage-hero-ov h2{
+  font-size:clamp(3rem,5vw,5rem);font-weight:900;
+  letter-spacing:-.04em;line-height:1.0;text-transform:uppercase;
+  margin-bottom:12px;
+}
+.storage-hero-ov h2 span{color:var(--gold)}
+.storage-hero-ov p{font-size:1rem;color:var(--g300);max-width:480px;line-height:1.7}
+
+.storage-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+  background:var(--border);border-radius:16px;overflow:hidden;
+  margin-bottom:64px;
+}
+.st-card{
+  background:rgba(255,255,255,.02);
+  border:1px solid rgba(255,255,255,.06);
+  padding:32px 28px;
+  display:flex;flex-direction:column;gap:14px;
+  transition:border-color .4s var(--ease-spring),background .3s,transform .4s var(--ease-spring);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+.st-card:hover{background:rgba(255,255,255,.035);border-color:rgba(208,208,208,.15);transform:translateY(-3px)}
+.st-icon{
+  width:44px;height:44px;background:var(--gold-glow);
+  border:1px solid rgba(208,208,208,.2);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+}
+.st-icon svg{width:20px;height:20px;fill:var(--gold)}
+.st-card h4{font-size:1rem;font-weight:700;letter-spacing:-.01em}
+.st-card p{font-size:.85rem;color:var(--g500);line-height:1.65}
+
+.storage-specs{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+}
+.spec-item{
+  border:1px solid var(--border);border-radius:12px;padding:24px;
+  display:flex;flex-direction:column;gap:4px;
+  transition:border-color .3s;
+}
+.spec-item:hover{border-color:rgba(208,208,208,.25)}
+.spec-item strong{
+  font-size:2rem;font-weight:900;letter-spacing:-.04em;color:var(--gold);
+}
+.spec-item span{font-size:.78rem;color:var(--g500);letter-spacing:.08em;text-transform:uppercase}
+
+/* ── MARQUEE ──────────────────────────────────────────── */
+#brands{
+  position:relative;z-index:2;padding:60px 0;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  background:var(--s1);overflow:hidden;
+}
+.marquee-label{
+  text-align:center;font-size:.68rem;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--g700);
+  margin-bottom:36px;
+}
+.marquee-track{display:flex;gap:0}
+.marquee-inner{
+  display:flex;gap:0;flex-shrink:0;
+  animation:marquee 20s linear infinite;
+}
+.marquee-inner:hover{animation-play-state:paused}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.m-item{
+  padding:0 40px;border-right:1px solid var(--border);
+  display:flex;align-items:center;height:52px;white-space:nowrap;
+}
+.m-item span{
+  font-size:1rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--g700);transition:color .3s;
+}
+.m-item:hover span{color:var(--gold)}
+
+/* ── TESTIMONIALS ─────────────────────────────────────── */
+#testimonials{
+  position:relative;z-index:2;padding:120px 0;
+}
+.test-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.test-card{
+  /* Double-Bezel outer shell */
+  background:rgba(255,255,255,.02);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:22px;padding:3px;
+  display:flex;flex-direction:column;
+  transition:border-color .4s var(--ease-spring),transform .5s var(--ease-spring);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 32px rgba(0,0,0,.5);
+  outline:1px solid rgba(255,255,255,.025);outline-offset:3px;
+}
+.test-card:hover{border-color:rgba(208,208,208,.18);transform:translateY(-6px)}
+/* Inner core padding on test-card content */
+.test-card > *{padding:0 28px}
+.test-card > *:first-child{padding-top:28px}
+.test-card > *:last-child{padding-bottom:28px}
+.test-stars{display:flex;gap:3px}
+.test-stars svg{width:14px;height:14px;fill:var(--gold)}
+.test-text{font-size:.9rem;color:var(--g300);line-height:1.75;font-style:italic;flex:1}
+.test-text::before{content:'"'}
+.test-text::after{content:'"'}
+.test-author{display:flex;align-items:center;gap:14px}
+.test-av{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold-glow),var(--s2));
+  border:1px solid rgba(208,208,208,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.85rem;color:var(--gold);flex-shrink:0;
+}
+.test-name{font-size:.85rem;font-weight:600}
+.test-role{font-size:.75rem;color:var(--g500)}
+
+/* ── SCRUB TEXT ───────────────────────────────────────── */
+.scrub-text{
+  font-size:clamp(1.4rem,2.2vw,1.9rem);font-weight:600;
+  line-height:1.5;letter-spacing:-.01em;color:var(--g700);
+  max-width:780px;
+}
+.scrub-text .word{
+  display:inline-block;opacity:.15;transition:opacity .1s;
+}
+
+/* ── CONTACT ──────────────────────────────────────────── */
+#contact{
+  position:relative;z-index:2;padding:120px 0;
+  background:var(--s1);border-top:1px solid var(--border);
+}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.c-info{display:flex;flex-direction:column;gap:36px}
+.c-item{display:flex;align-items:flex-start;gap:18px}
+.c-icon{
+  width:44px;height:44px;background:var(--gold-glow);
+  border:1px solid rgba(208,208,208,.2);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.c-icon svg{width:18px;height:18px;fill:var(--gold)}
+.c-txt label{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--g500);display:block;margin-bottom:3px}
+.c-txt strong{font-size:.95rem;font-weight:600;color:var(--white)}
+.c-txt span{display:block;font-size:.82rem;color:var(--g500);margin-top:2px}
+.c-form{display:flex;flex-direction:column;gap:14px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f-group{display:flex;flex-direction:column;gap:6px}
+.f-group label{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--g500)}
+.f-group input,.f-group textarea,.f-group select{
+  background:var(--s2);border:1px solid var(--border2);border-radius:8px;
+  padding:12px 16px;color:var(--white);font-family:var(--font);font-size:.9rem;
+  outline:none;width:100%;transition:border-color .2s;
+}
+.f-group input::placeholder,.f-group textarea::placeholder{color:var(--g700)}
+.f-group input:focus,.f-group textarea:focus,.f-group select:focus{border-color:rgba(208,208,208,.4)}
+.f-group textarea{resize:vertical;min-height:110px}
+.f-group select option{background:var(--s2)}
+.f-sub{
+  background:var(--gold);color:#080808;
+  padding:11px 11px 11px 22px;
+  border:none;border-radius:100px;
+  font-family:var(--font-b);font-size:.82rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;
+  cursor:none;
+  transition:background .35s var(--ease-spring),transform .35s var(--ease-spring),box-shadow .35s;
+  box-shadow:0 4px 24px rgba(208,208,208,.18);
+  align-self:flex-start;
+  display:inline-flex;align-items:center;gap:10px;
+}
+.f-sub .btn-icon{
+  width:32px;height:32px;border-radius:50%;
+  background:rgba(0,0,0,.12);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:transform .35s var(--ease-spring),background .3s;
+}
+.f-sub:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:0 8px 32px rgba(208,208,208,.32)}
+.f-sub:hover .btn-icon{transform:translate(2px,-2px) scale(1.08);background:rgba(0,0,0,.18)}
+.f-sub:active{transform:scale(.97)}
+
+/* ── FOOTER ───────────────────────────────────────────── */
+footer{
+  position:relative;z-index:2;
+  border-top:1px solid var(--border);padding:64px 6vw 32px;
+  background:var(--bg);
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;
+  max-width:1200px;margin:0 auto 56px;
+}
+.f-brand-logo{font-size:1.3rem;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:14px}
+.f-brand-logo span{color:var(--gold)}
+.f-brand p{font-size:.85rem;color:var(--g500);line-height:1.7;max-width:260px;margin-bottom:20px}
+.f-socials{display:flex;gap:10px}
+.f-soc{
+  width:36px;height:36px;border:1px solid var(--border2);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .2s,background .2s;
+}
+.f-soc:hover{border-color:rgba(208,208,208,.3);background:var(--gold-glow)}
+.f-soc svg{width:15px;height:15px;fill:var(--g500);transition:fill .2s}
+.f-soc:hover svg{fill:var(--gold)}
+.f-col h5{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--g500);margin-bottom:18px}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.f-col ul a{font-size:.85rem;color:var(--g500);transition:color .2s}
+.f-col ul a:hover{color:var(--white)}
+.footer-bot{
+  border-top:1px solid var(--border);padding-top:24px;
+  max-width:1200px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+}
+.footer-bot p{font-size:.78rem;color:var(--g700)}
+
+/* ── WA FLOAT ─────────────────────────────────────────── */
+.wa{
+  position:fixed;bottom:28px;right:28px;z-index:500;
+  width:54px;height:54px;background:#25D366;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(37,211,102,.4);
+  animation:wap 2.5s infinite;transition:transform .2s;
+}
+.wa:hover{transform:scale(1.1)}
+.wa svg{width:26px;height:26px;fill:#fff}
+@keyframes wap{
+  0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4)}
+  50%{box-shadow:0 4px 36px rgba(37,211,102,.65)}
+}
+
+/* ── TYPOGRAPHY: Clash Display on all headings ────────── */
+h1,h2,h3,.h-panel-title,.ppf-giant,.s-title,.storage-hero-ov h2,
+.stat-n,.h-h1,.section-title,.h-img-badge strong{
+  font-family:var(--font-d);
+}
+
+/* ── REVEAL UTIL (blur-fade per high-end-visual-design) ── */
+.rev{
+  opacity:0;transform:translateY(28px);filter:blur(6px);
+  transition:opacity .9s var(--ease-spring),transform .9s var(--ease-spring),filter .9s var(--ease-spring);
+}
+.rev.vis{opacity:1;transform:translateY(0);filter:blur(0)}
+.rev-l{
+  opacity:0;transform:translateX(-32px);filter:blur(6px);
+  transition:opacity .9s var(--ease-spring),transform .9s var(--ease-spring),filter .9s var(--ease-spring);
+}
+.rev-l.vis{opacity:1;transform:translateX(0);filter:blur(0)}
+
+/* ── RESPONSIVE ───────────────────────────────────────── */
+@media(max-width:1024px){
+  #hero{grid-template-columns:1fr;gap:40px;padding-top:100px}
+  .h-right-inner{height:50vh}
+  .ppf-grid,.contact-grid{grid-template-columns:1fr;gap:48px}
+  .ppf-sticky{position:relative;top:0}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .n-links{display:none;position:absolute;top:64px;left:-4px;right:-4px;
+    background:rgba(4,4,4,.96);backdrop-filter:blur(28px);
+    flex-direction:column;
+    border:1px solid rgba(255,255,255,.08);border-radius:20px;
+    padding:20px;gap:16px;
+    box-shadow:0 16px 48px rgba(0,0,0,.6);}
+  .n-links.open{display:flex}
+  .n-ham{display:flex}
+  .h-panel{grid-template-columns:1fr}
+  .h-panel-img{display:none}
+  #h-scroll{height:auto}
+  .h-sticky{position:relative;height:auto}
+  .h-track{flex-direction:column;width:100%;height:auto}
+  .h-panel{width:100%;height:auto;padding:80px 0}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:none}
+  .stat:nth-child(3){border-top:1px solid var(--border)}
+  .test-grid{grid-template-columns:1fr}
+  .storage-grid,.storage-specs{grid-template-columns:1fr 1fr}
+  .ppf-tiers{grid-template-columns:1fr}
+  .f-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  #cur,#cur-ring{display:none}
+  body{cursor:default}
+  button,a{cursor:pointer}
+}
+@media(max-width:480px){
+  .h-h1{font-size:clamp(3rem,10vw,3.8rem)}
+  .storage-grid,.storage-specs{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader">
+  <img src="logo.png" alt="ProShop Detailing Center" style="height:52px;width:auto;object-fit:contain">
+  <div class="l-bar"><div class="l-prog" id="lp"></div></div>
+</div>
+
+<!-- Particle Canvas -->
+<canvas id="pc"></canvas>
+
+<!-- Custom Cursor -->
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- Nav -->
+<nav id="nav" style="opacity:0">
+  <a href="#" class="n-logo">
+    <img src="logo.png" alt="ProShop Detailing Center" class="nav-logo-img">
+  </a>
+  <ul class="n-links" id="nLinks">
+    <li><a href="#h-scroll">Servicios</a></li>
+    <li><a href="#ppf">PPF</a></li>
+    <li><a href="#storage">Storage</a></li>
+    <li><a href="#testimonials">Reseñas</a></li>
+    <li><a href="#contact" class="n-cta">Cotizar
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a></li>
+  </ul>
+  <button class="n-ham" id="ham" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Horizontal scroll dots -->
+<div class="h-dots" id="hDots">
+  <div class="h-dot active"></div>
+  <div class="h-dot"></div>
+  <div class="h-dot"></div>
+  <div class="h-dot"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- HERO -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="h-left">
+    <div class="h-eyebrow">Detailing Center Certificado · Montevideo</div>
+    <h1 class="h-h1">
+      TU AUTO.<br>
+      NUESTRA<br>
+      <em>OBSESIÓN.</em>
+    </h1>
+    <p class="h-tagline">No detallamos. Perfeccionamos.</p>
+    <p class="h-sub">
+      PPF STEK · Ceramic Coating GYEON · Window Tinting · Vehicle Storage.
+      8 años protegiendo los mejores vehículos de Uruguay.
+    </p>
+    <div class="h-actions">
+      <a href="#contact" class="btn-g">
+        Solicitar Presupuesto
+        <span class="btn-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+      <a href="#services" class="btn-o">Ver Servicios</a>
+    </div>
+  </div>
+  <div class="h-right">
+    <div class="h-right-inner">
+      <div class="h-img" id="hImg"></div>
+      <div class="h-img-overlay"></div>
+      <div class="h-img-badge">
+        <strong>5.0 ★</strong>
+        <span>Google Reviews</span>
+      </div>
+    </div>
+  </div>
+  <div class="h-scroll-hint">
+    <div class="h-scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- HORIZONTAL CINEMATIC SCROLL -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="h-scroll" data-services-anchor>
+  <div class="h-sticky">
+    <div class="h-track" id="hTrack">
+
+      <!-- Panel 1: PPF -->
+      <div class="h-panel p1">
+        <div class="h-panel-content">
+          <div class="h-panel-num">01 / 04</div>
+          <span class="h-panel-tag">STEK · Garantía 10 Años</span>
+          <h2 class="h-panel-title">PAINT<br><em>PROTECTION</em><br>FILM</h2>
+          <p class="h-panel-claim">"Blindaje invisible. Protección total."</p>
+          <ul class="h-panel-list">
+            <li>Auto-regeneración molecular ante rayones</li>
+            <li>Garantía oficial STEK de 10 años</li>
+            <li>Disponible en Gloss y Matte</li>
+            <li>Protección UV total, anti-amarillamiento</li>
+            <li>Instalación en cabina libre de polvo</li>
+          </ul>
+          <a href="#ppf" class="btn-g" style="align-self:flex-start">
+            Ver PPF en detalle
+            <span class="btn-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </a>
+        </div>
+        <div class="h-panel-img">
+          <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=900&auto=format&q=80" alt="PPF detailing" loading="lazy">
+          <div class="h-panel-img-ov"></div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Ceramic -->
+      <div class="h-panel p2">
+        <div class="h-panel-img">
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&auto=format&q=80" alt="Ceramic coating" loading="lazy">
+          <div class="h-panel-img-ov"></div>
+        </div>
+        <div class="h-panel-content">
+          <div class="h-panel-num">02 / 04</div>
+          <span class="h-panel-tag">GYEON · 1 a 5 Años</span>
+          <h2 class="h-panel-title">CERAMIC<br><em>COATING</em></h2>
+          <p class="h-panel-claim">"Brillo espejo. Durabilidad extrema."</p>
+          <ul class="h-panel-list">
+            <li>Nano-tecnología SiO2 de última generación</li>
+            <li>Efecto hidrofóbico extremo permanente</li>
+            <li>Durabilidad certificada de 1 a 5 años</li>
+            <li>Protección UV y anti-contaminación</li>
+            <li>Sin mantenimiento especial requerido</li>
+          </ul>
+          <a href="#contact" class="btn-g" style="align-self:flex-start">
+            Consultar Ceramic
+            <span class="btn-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Panel 3: Tinting -->
+      <div class="h-panel p3">
+        <div class="h-panel-content">
+          <div class="h-panel-num">03 / 04</div>
+          <span class="h-panel-tag">Garantía de por Vida</span>
+          <h2 class="h-panel-title">WINDOW<br><em>TINTING</em></h2>
+          <p class="h-panel-claim">"Privacidad total. Confort superior."</p>
+          <ul class="h-panel-list">
+            <li>Rechazo UV 99% — protección máxima</li>
+            <li>Reducción de calor hasta 60%</li>
+            <li>Sin burbujas ni decoloración garantizado</li>
+            <li>Múltiples tonalidades disponibles</li>
+            <li>Garantía de por vida incluida</li>
+          </ul>
+          <a href="#contact" class="btn-g" style="align-self:flex-start">
+            Consultar Tinting
+            <span class="btn-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </a>
+        </div>
+        <div class="h-panel-img">
+          <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=900&auto=format&q=80" alt="Window tinting" loading="lazy">
+          <div class="h-panel-img-ov"></div>
+        </div>
+      </div>
+
+      <!-- Panel 4: Storage -->
+      <div class="h-panel p4">
+        <div class="h-panel-img">
+          <img src="https://images.unsplash.com/photo-1567446537708-ac4aa75c9c28?w=900&auto=format&q=80" alt="Vehicle storage" loading="lazy">
+          <div class="h-panel-img-ov"></div>
+        </div>
+        <div class="h-panel-content">
+          <div class="h-panel-num">04 / 04</div>
+          <span class="h-panel-tag">Detailing Mensual Incluido</span>
+          <h2 class="h-panel-title">VEHICLE<br><em>STORAGE</em></h2>
+          <p class="h-panel-claim">"Tu vehículo merece el mejor hogar."</p>
+          <ul class="h-panel-list">
+            <li>Seguridad 24/7 con CCTV monitoreado</li>
+            <li>Control de temperatura y humedad</li>
+            <li>Detailing mensual incluido en el plan</li>
+            <li>Cobertura de seguro disponible</li>
+            <li>Acceso VIP con notificación</li>
+          </ul>
+          <a href="#storage" class="btn-g" style="align-self:flex-start">
+            Ver Storage en detalle
+            <span class="btn-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /h-track -->
+  </div><!-- /h-sticky -->
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- STATS -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat rev"><div class="stat-n" data-c="350">0</div><div class="stat-l">Vehículos Atendidos</div></div>
+    <div class="stat rev"><div class="stat-n" data-c="8">0</div><div class="stat-l">Años de Experiencia</div></div>
+    <div class="stat rev"><div class="stat-n">100<span style="font-size:60%">%</span></div><div class="stat-l">Garantía en Trabajos</div></div>
+    <div class="stat rev">
+      <div class="stat-n" style="display:flex;align-items:center;gap:6px">5.0
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#D0D0D0"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <div class="stat-l">Rating Google</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- SCRUB TEXT SECTION -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section style="position:relative;z-index:2;padding:100px 6vw">
+  <div class="s-wrap">
+    <p class="scrub-text" id="scrubText">
+      En ProShop Detailing Center no medimos el éxito por la velocidad.
+      Lo medimos por la perfección. Cada vehículo que entra sale mejor
+      que cuando llegó — con la protección que merece y la garantía
+      del fabricante que lo respalda.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- PPF DEEP DIVE -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="ppf">
+  <div class="ppf-bg"></div>
+  <div class="s-wrap" style="position:relative;z-index:1">
+    <div class="ppf-grid">
+      <div class="ppf-sticky rev-l">
+        <div class="s-label">Servicio Estrella</div>
+        <h2 class="ppf-giant">PAINT<br><span>PRO-</span><br>TECTION<br>FILM</h2>
+        <div class="ppf-brand">
+          <div class="ppf-brand-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="ppf-brand-text">
+            <strong>STEK DYNOshield</strong>
+            <span>Certified Installer · Uruguay</span>
+          </div>
+        </div>
+        <p class="ppf-desc">El Paint Protection Film de última generación que crea una barrera invisible entre la pintura de tu vehículo y el mundo exterior. Tecnología auto-regenerativa que se recupera sola ante arañazos menores con el calor.</p>
+        <a href="#contact" class="btn-g">
+          Cotizar PPF ahora
+          <span class="btn-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </a>
+      </div>
+      <div class="ppf-scroll-content">
+        <div class="ppf-block rev">
+          <h4>¿Qué es el PPF?</h4>
+          <p>El Paint Protection Film (PPF) es una lámina de poliuretano termoplástico de alta tecnología que se aplica sobre la pintura del vehículo. Es prácticamente invisible, extremadamente durable y protege contra impactos de piedras, rayones, productos químicos y rayos UV.</p>
+        </div>
+        <div class="ppf-block rev">
+          <h4>Tecnología STEK DYNOshield</h4>
+          <p>STEK es el fabricante premium líder en PPF a nivel mundial. Su tecnología DYNOshield incluye capa superior auto-regenerativa, claridad óptica superior al 99%, resistencia al amarillamiento y una capa hidrofóbica integrada para repeler agua y suciedad.</p>
+        </div>
+        <div class="ppf-block rev">
+          <h4>Opciones de Cobertura</h4>
+          <p>Adaptamos la cobertura según tu presupuesto y necesidades. Desde la protección de las zonas más expuestas hasta la cobertura total del vehículo.</p>
+          <div class="ppf-tiers">
+            <div class="ppf-tier">
+              <strong>Parcial</strong>
+              <span>Parabrisas, puntas, espejos</span>
+            </div>
+            <div class="ppf-tier featured">
+              <strong>Full Front</strong>
+              <span>Capó, paragolpe, guardabarros</span>
+            </div>
+            <div class="ppf-tier">
+              <strong>Full Body</strong>
+              <span>Cobertura total del vehículo</span>
+            </div>
+          </div>
+        </div>
+        <div class="ppf-block rev">
+          <h4>Garantía de 10 Años</h4>
+          <p>Cada instalación viene respaldada por la garantía oficial STEK de 10 años contra burbujas, despegado, amarillamiento y pérdida de claridad. Somos instaladores certificados por STEK en Uruguay.</p>
+        </div>
+        <div class="ppf-block rev">
+          <h4>El Proceso de Instalación</h4>
+          <p>Instalación en cabina controlada y libre de polvo. Tiempo estimado: 2 a 5 días según la cobertura. El proceso incluye descontaminación profunda, paint correction y aplicación por técnicos certificados.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- PROCESS STACKING CARDS -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="process">
+  <div class="s-wrap">
+    <div class="s-head rev">
+      <div class="s-label">Cómo trabajamos</div>
+      <h2 class="s-title">Nuestro Proceso</h2>
+    </div>
+    <div class="stack-wrap">
+      <div class="stack-card" style="top:80px;background:#0f0f0f">
+        <div class="stack-num">01</div>
+        <div class="stack-body">
+          <h4>Diagnóstico del Vehículo</h4>
+          <p>Evaluamos el estado actual de la pintura y carrocería con paint depth gauge y paint meter para determinar el tratamiento ideal y documentar el estado previo al trabajo.</p>
+        </div>
+      </div>
+      <div class="stack-card" style="top:120px;background:#111">
+        <div class="stack-num">02</div>
+        <div class="stack-body">
+          <h4>Descontaminación Profunda</h4>
+          <p>Lavado de dos pasos con productos Koch Chemie, descontaminación química con fallout remover y arcilla para eliminar contaminantes adheridos que el lavado normal no puede quitar.</p>
+        </div>
+      </div>
+      <div class="stack-card" style="top:160px;background:#131313">
+        <div class="stack-num">03</div>
+        <div class="stack-body">
+          <h4>Paint Correction con RUPES</h4>
+          <p>Pulido profesional con máquina de órbita aleatoria RUPES BigFoot para eliminar marcas de remolino, rayones superficiales y oxidaciones. Dejamos la pintura en condición impecable antes de cualquier protección.</p>
+        </div>
+      </div>
+      <div class="stack-card" style="top:200px;background:#161616">
+        <div class="stack-num">04</div>
+        <div class="stack-body">
+          <h4>Aplicación y Certificación</h4>
+          <p>Aplicación en ambiente controlado. Al finalizar entregamos el certificado oficial del fabricante, documentación fotográfica del proceso y todos los datos de garantía registrados a nombre del cliente.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- VEHICLE STORAGE DEEP DIVE -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="storage">
+  <div class="storage-bg"></div>
+  <div class="s-wrap" style="position:relative;z-index:1">
+    <div class="s-label rev">Almacenamiento Premium</div>
+    <div class="storage-hero rev">
+      <img src="https://images.unsplash.com/photo-1590500036699-b1bfbfe0c28a?w=1600&auto=format&q=80" alt="Vehicle Storage Premium" loading="lazy">
+      <div class="storage-hero-ov">
+        <h2>VEHICLE<br><span>STORAGE</span></h2>
+        <p>Instalaciones exclusivas donde los mejores vehículos de Uruguay descansan con la máxima seguridad, control de clima y cuidado constante.</p>
+      </div>
+    </div>
+
+    <div class="s-head" style="margin-bottom:40px">
+      <h3 class="s-title rev" style="font-size:clamp(1.8rem,3vw,2.6rem)">Todo lo que incluye</h3>
+    </div>
+
+    <div class="storage-grid" style="margin-bottom:64px">
+      <div class="st-card rev">
+        <div class="st-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+        </div>
+        <h4>Seguridad 24/7</h4>
+        <p>CCTV con grabación continua, acceso con código personalizado y sistema de alarma perimetral activo las 24 horas, los 365 días del año.</p>
+      </div>
+      <div class="st-card rev">
+        <div class="st-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 9V7h-2V5c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2v-2h-2V9h2zm-4 10H4V5h14v14z"/></svg>
+        </div>
+        <h4>Control Climático</h4>
+        <p>Temperatura constante entre 18-22°C y humedad relativa controlada al 55-60%. Condiciones ideales para preservar pintura, gomas y materiales interiores.</p>
+      </div>
+      <div class="st-card rev">
+        <div class="st-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+        </div>
+        <h4>Detailing Mensual</h4>
+        <p>Cada mes tu vehículo recibe un lavado y detailing completo para mantenerlo en perfectas condiciones mientras está almacenado. Incluido en el plan sin costo adicional.</p>
+      </div>
+      <div class="st-card rev">
+        <div class="st-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+        </div>
+        <h4>Seguro Incluido</h4>
+        <p>Cobertura de seguro opcional disponible para tu vehículo durante el almacenamiento. Protección contra daños accidentales, robo e incendio.</p>
+      </div>
+      <div class="st-card rev">
+        <div class="st-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+        </div>
+        <h4>Acceso Programado</h4>
+        <p>Retirá tu vehículo cuando lo necesites con solo avisarnos. Te lo preparamos con anticipación, listo para manejar, limpio y revisado.</p>
+      </div>
+      <div class="st-card rev">
+        <div class="st-icon">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        </div>
+        <h4>Reporte Mensual</h4>
+        <p>Recibís un informe mensual con fotos del estado de tu vehículo, el detailing realizado y cualquier observación relevante del equipo técnico.</p>
+      </div>
+    </div>
+
+    <div class="storage-specs">
+      <div class="spec-item rev">
+        <strong>500 m²</strong>
+        <span>Instalaciones exclusivas</span>
+      </div>
+      <div class="spec-item rev">
+        <strong>15+</strong>
+        <span>Vehículos simultáneos</span>
+      </div>
+      <div class="spec-item rev">
+        <strong>24/7</strong>
+        <span>Monitoreo activo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- BRANDS MARQUEE -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="brands">
+  <p class="marquee-label">Marcas certificadas que usamos</p>
+  <div class="marquee-track">
+    <div class="marquee-inner">
+      <div class="m-item"><span>STEK</span></div>
+      <div class="m-item"><span>GYEON</span></div>
+      <div class="m-item"><span>RUPES</span></div>
+      <div class="m-item"><span>Koch Chemie</span></div>
+      <div class="m-item"><span>SunTek</span></div>
+      <div class="m-item"><span>Malco</span></div>
+      <div class="m-item"><span>3M</span></div>
+      <div class="m-item"><span>STEK</span></div>
+      <div class="m-item"><span>GYEON</span></div>
+      <div class="m-item"><span>RUPES</span></div>
+      <div class="m-item"><span>Koch Chemie</span></div>
+      <div class="m-item"><span>SunTek</span></div>
+      <div class="m-item"><span>Malco</span></div>
+      <div class="m-item"><span>3M</span></div>
+    </div>
+    <div class="marquee-inner" aria-hidden="true">
+      <div class="m-item"><span>STEK</span></div>
+      <div class="m-item"><span>GYEON</span></div>
+      <div class="m-item"><span>RUPES</span></div>
+      <div class="m-item"><span>Koch Chemie</span></div>
+      <div class="m-item"><span>SunTek</span></div>
+      <div class="m-item"><span>Malco</span></div>
+      <div class="m-item"><span>3M</span></div>
+      <div class="m-item"><span>STEK</span></div>
+      <div class="m-item"><span>GYEON</span></div>
+      <div class="m-item"><span>RUPES</span></div>
+      <div class="m-item"><span>Koch Chemie</span></div>
+      <div class="m-item"><span>SunTek</span></div>
+      <div class="m-item"><span>Malco</span></div>
+      <div class="m-item"><span>3M</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- TESTIMONIALS -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="testimonials" style="position:relative;z-index:2;padding:120px 0">
+  <div class="s-wrap">
+    <div class="s-head rev">
+      <div class="s-label">Lo que dicen</div>
+      <h2 class="s-title">Clientes que<br>volvieron</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card rev">
+        <div class="test-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <p class="test-text">Le hice el PPF full front a mi BMW M3 y quedó impecable. Trabajo de una calidad excepcional, se nota el profesionalismo. 100% recomendados en Uruguay.</p>
+        <div class="test-author"><div class="test-av">MR</div><div><div class="test-name">Martín R.</div><div class="test-role">BMW M3 Competition · PPF Full Front</div></div></div>
+      </div>
+      <div class="test-card rev">
+        <div class="test-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <p class="test-text">Ceramic Coating GYEON en el Porsche 911. El resultado es increíble, el brillo es otro nivel. Atención top y precios justos. Los mejores de Mvd sin dudarlo.</p>
+        <div class="test-author"><div class="test-av">AP</div><div><div class="test-name">Alejandro P.</div><div class="test-role">Porsche 911 · Ceramic Coating</div></div></div>
+      </div>
+      <div class="test-card rev">
+        <div class="test-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <p class="test-text">Tengo el Ferrari en storage con ellos hace 6 meses y estoy re conforme. Lo tienen impecable, me mandan fotos del detailing mensual. Servicio 10 puntos.</p>
+        <div class="test-author"><div class="test-av">GF</div><div><div class="test-name">Gonzalo F.</div><div class="test-role">Ferrari 488 · Vehicle Storage</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- CONTACT -->
+<!-- ══════════════════════════════════════════════════════ -->
+<section id="contact">
+  <div class="s-wrap">
+    <div class="s-head rev">
+      <div class="s-label">Hablemos</div>
+      <h2 class="s-title">Solicitar<br>Presupuesto</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="c-info rev-l">
+        <div class="c-item">
+          <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+          <div class="c-txt"><label>Ubicación</label><strong>Hocquart 1694, Montevideo</strong><span>Uruguay</span></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+          <div class="c-txt"><label>WhatsApp / Teléfono</label><strong>098 414 870</strong><span>Respuesta inmediata</span></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+          <div class="c-txt"><label>Email</label><strong>proshopuy@gmail.com</strong><span>Respuesta en menos de 24hs</span></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg></div>
+          <div class="c-txt"><label>Horario</label><strong>Lunes a Viernes: 9:00 – 18:00</strong><span>Sábados: consultar disponibilidad</span></div>
+        </div>
+      </div>
+      <form class="c-form rev" onsubmit="handleForm(event)">
+        <div class="f-row">
+          <div class="f-group"><label>Nombre</label><input type="text" placeholder="Tu nombre" required></div>
+          <div class="f-group"><label>WhatsApp</label><input type="tel" placeholder="09X XXX XXX"></div>
+        </div>
+        <div class="f-group"><label>Email</label><input type="email" placeholder="tu@email.com" required></div>
+        <div class="f-group"><label>Vehículo</label><input type="text" placeholder="Ej: BMW M3 2023, Porsche 911 2022…"></div>
+        <div class="f-group">
+          <label>Servicio</label>
+          <select>
+            <option disabled selected>Seleccioná un servicio…</option>
+            <option>Paint Protection Film (PPF) – STEK</option>
+            <option>Ceramic Coating – GYEON</option>
+            <option>Window Tinting / Polarizados</option>
+            <option>Vehicle Storage</option>
+            <option>Múltiples servicios / Consulta general</option>
+          </select>
+        </div>
+        <div class="f-group"><label>Mensaje</label><textarea placeholder="Contanos más sobre lo que necesitás…"></textarea></div>
+        <button type="submit" class="f-sub">
+          Enviar Consulta
+          <span class="btn-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<!-- FOOTER -->
+<!-- ══════════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="f-brand">
+      <img src="logo.png" alt="ProShop Detailing Center" style="height:44px;width:auto;object-fit:contain;margin-bottom:4px;filter:drop-shadow(0 0 8px rgba(255,255,255,.06))">
+      <p>Centro especializado en detallado automotriz premium en Montevideo. Protección, estética y cuidado profesional para tu vehículo.</p>
+      <div class="f-socials">
+        <a href="#" class="f-soc" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://wa.me/598098414870" class="f-soc" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h5>Servicios</h5>
+      <ul>
+        <li><a href="#ppf">PPF – STEK</a></li>
+        <li><a href="#services">Ceramic Coating</a></li>
+        <li><a href="#services">Window Tinting</a></li>
+        <li><a href="#storage">Vehicle Storage</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5>Empresa</h5>
+      <ul>
+        <li><a href="#process">Nuestro Proceso</a></li>
+        <li><a href="#brands">Marcas Certificadas</a></li>
+        <li><a href="#testimonials">Reseñas</a></li>
+        <li><a href="#contact">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5>Contacto</h5>
+      <ul>
+        <li><a href="tel:+598098414870">098 414 870</a></li>
+        <li><a href="mailto:proshopuy@gmail.com">proshopuy@gmail.com</a></li>
+        <li><a href="#">Hocquart 1694, Mvd</a></li>
+        <li><a href="#">Lun–Vie: 9:00–18:00</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bot">
+    <p>© 2026 ProShop Detailing Uruguay. Todos los derechos reservados.</p>
+    <p>Diseñado con Claude Code</p>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/598098414870?text=Hola%2C%20quiero%20consultar%20sobre%20sus%20servicios" class="wa" aria-label="WhatsApp" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- GSAP CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   PARTICLES
+═══════════════════════════════════════════════════════ */
+(function(){
+  const canvas = document.getElementById('pc');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], mouse = {x:-9999,y:-9999};
+  const COUNT = 90, MAX_D = 140, GOLD = '208,208,208';
+
+  function resize(){
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize, {passive:true});
+  window.addEventListener('mousemove', e=>{mouse.x=e.clientX;mouse.y=e.clientY},{passive:true});
+
+  for(let i=0;i<COUNT;i++){
+    particles.push({
+      x: Math.random()*window.innerWidth,
+      y: Math.random()*window.innerHeight,
+      vx:(Math.random()-.5)*.4,
+      vy:(Math.random()-.5)*.4,
+      r: Math.random()*1.8+.6
+    });
+  }
+
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    particles.forEach(p=>{
+      const dx=p.x-mouse.x, dy=p.y-mouse.y, d=Math.sqrt(dx*dx+dy*dy);
+      if(d<120){p.vx+=dx/d*.06;p.vy+=dy/d*.06}
+      const spd=Math.sqrt(p.vx*p.vx+p.vy*p.vy);
+      if(spd>1.2){p.vx=p.vx/spd*1.2;p.vy=p.vy/spd*1.2}
+      p.vx*=.98;p.vy*=.98;
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+      if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${GOLD},.55)`;
+      ctx.fill();
+    });
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx=particles[i].x-particles[j].x;
+        const dy=particles[i].y-particles[j].y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<MAX_D){
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x,particles[i].y);
+          ctx.lineTo(particles[j].x,particles[j].y);
+          ctx.strokeStyle=`rgba(${GOLD},${(1-d/MAX_D)*.18})`;
+          ctx.lineWidth=.6;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ═══════════════════════════════════════════════════════
+   LOADER + INIT
+═══════════════════════════════════════════════════════ */
+window.addEventListener('load', ()=>{
+  const lp = document.getElementById('lp');
+  const loader = document.getElementById('loader');
+
+  gsap.to(lp, {width:'100%', duration:1.0, ease:'power2.inOut'});
+  gsap.to(loader, {
+    opacity:0, duration:.5, delay:1.1,
+    onComplete(){ loader.style.display='none'; initAll(); }
+  });
+});
+
+/* ═══════════════════════════════════════════════════════
+   MAIN INIT
+═══════════════════════════════════════════════════════ */
+function initAll(){
+  gsap.registerPlugin(ScrollTrigger);
+
+  initCursor();
+  initNav();
+  initHeroEnter();
+  initHorizontalScroll();
+  initCounters();
+  initScrubText();
+  initReveal();
+  initHeroKenBurns();
+}
+
+/* ═══════════════════════════════════════════════════════
+   CURSOR
+═══════════════════════════════════════════════════════ */
+function initCursor(){
+  const cur = document.getElementById('cur');
+  const ring = document.getElementById('cur-ring');
+  let rx=0,ry=0;
+
+  document.addEventListener('mousemove',e=>{
+    gsap.set(cur,{x:e.clientX,y:e.clientY});
+    gsap.to(ring,{x:e.clientX,y:e.clientY,duration:.18,ease:'power2.out'});
+  },{passive:true});
+
+  document.querySelectorAll('a,button,.h-panel-content,.ppf-block').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{
+      gsap.to(cur,{width:20,height:20,duration:.25});
+      gsap.to(ring,{width:60,height:60,opacity:.5,duration:.25});
+    });
+    el.addEventListener('mouseleave',()=>{
+      gsap.to(cur,{width:8,height:8,duration:.25});
+      gsap.to(ring,{width:40,height:40,opacity:1,duration:.25});
+    });
+  });
+}
+
+/* ═══════════════════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════════════════ */
+function initNav(){
+  const nav = document.getElementById('nav');
+  const ham = document.getElementById('ham');
+  const links = document.getElementById('nLinks');
+
+  window.addEventListener('scroll',()=>{
+    nav.classList.toggle('solid', window.scrollY>50);
+  },{passive:true});
+
+  ham.addEventListener('click',()=>{
+    links.classList.toggle('open');
+    ham.classList.toggle('open');
+  });
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('open');
+    ham.classList.remove('open');
+  }));
+}
+
+/* ═══════════════════════════════════════════════════════
+   HERO ENTRANCE
+═══════════════════════════════════════════════════════ */
+function initHeroEnter(){
+  const tl = gsap.timeline({defaults:{ease:'power3.out'}});
+  tl.fromTo('#nav',{opacity:0,y:-20},{opacity:1,y:0,duration:.6,ease:'power2.out'})
+    .fromTo('.h-eyebrow',{opacity:0,y:16},{opacity:1,y:0,duration:.7},'-=.1')
+    .fromTo('.h-h1',{opacity:0,y:40},{opacity:1,y:0,duration:.9},'-=.3')
+    .fromTo('.h-tagline',{opacity:0,y:16},{opacity:1,y:0,duration:.6},'-=.5')
+    .fromTo('.h-sub',{opacity:0,y:24},{opacity:1,y:0,duration:.7},'-=.4')
+    .fromTo('.h-actions',{opacity:0,y:20},{opacity:1,y:0,duration:.6},'-=.3')
+    .fromTo('.h-right',{opacity:0,x:40,scale:.97},{opacity:1,x:0,scale:1,duration:1.1},'-=.7')
+    .fromTo('.h-scroll-hint',{opacity:0},{opacity:1,duration:.5},'-=.2');
+}
+
+function initHeroKenBurns(){
+  gsap.to('#hImg',{scale:1,duration:8,ease:'none',repeat:-1,yoyo:true});
+}
+
+/* ═══════════════════════════════════════════════════════
+   HORIZONTAL SCROLL
+═══════════════════════════════════════════════════════ */
+function initHorizontalScroll(){
+  if(window.innerWidth < 768) return; // mobile: panels stacked vertically
+
+  const track = document.getElementById('hTrack');
+  const section = document.getElementById('h-scroll');
+  const dots = document.querySelectorAll('.h-dot');
+
+  gsap.to(track, {
+    x: ()=> -(track.scrollWidth - window.innerWidth),
+    ease:'none',
+    scrollTrigger:{
+      trigger: section,
+      pin: true,
+      scrub: .8,
+      invalidateOnRefresh: true,
+      end: ()=> '+=' + (track.scrollWidth - window.innerWidth),
+      onUpdate(self){
+        const idx = Math.round(self.progress * 3);
+        dots.forEach((d,i)=>d.classList.toggle('active', i===idx));
+        // hide dots when outside horizontal section
+        document.getElementById('hDots').style.opacity =
+          self.progress > 0 && self.progress < 1 ? '1' : '0';
+      }
+    }
+  });
+
+  // animate panel content as they come into view
+  const panels = track.querySelectorAll('.h-panel');
+  panels.forEach((panel, i)=>{
+    const content = panel.querySelector('.h-panel-content');
+    gsap.fromTo(content,
+      {opacity:0, y:30},
+      {opacity:1, y:0, duration:.8, ease:'power2.out',
+       scrollTrigger:{
+         trigger: section,
+         start: ()=> `top top+=${i * (track.scrollWidth - window.innerWidth) / 3}`,
+         scrub:false,
+         toggleActions:'play none none reverse'
+       }
+      }
+    );
+  });
+}
+
+/* ═══════════════════════════════════════════════════════
+   COUNTERS
+═══════════════════════════════════════════════════════ */
+function initCounters(){
+  document.querySelectorAll('[data-c]').forEach(el=>{
+    const target = +el.dataset.c;
+    const suffix = target > 100 ? '+' : '+';
+    ScrollTrigger.create({
+      trigger: el,
+      start:'top 85%',
+      once:true,
+      onEnter(){
+        let start = performance.now();
+        const dur = 1600;
+        function step(now){
+          const p = Math.min((now-start)/dur,1);
+          const ease = 1-Math.pow(1-p,3);
+          el.textContent = Math.round(ease*target)+suffix;
+          if(p<1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+    });
+  });
+}
+
+/* ═══════════════════════════════════════════════════════
+   SCRUB TEXT REVEAL
+═══════════════════════════════════════════════════════ */
+function initScrubText(){
+  const el = document.getElementById('scrubText');
+  if(!el) return;
+  const words = el.textContent.trim().split(/\s+/);
+  el.innerHTML = words.map(w=>`<span class="word">${w} </span>`).join('');
+
+  gsap.fromTo(el.querySelectorAll('.word'),
+    {opacity:.1},
+    {opacity:1, stagger:.04,
+     scrollTrigger:{
+       trigger:el,
+       start:'top 75%',
+       end:'bottom 40%',
+       scrub:1.5
+     }
+    }
+  );
+}
+
+/* ═══════════════════════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════════════════════ */
+function initReveal(){
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}
+    });
+  },{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+
+  document.querySelectorAll('.rev,.rev-l').forEach(el=>obs.observe(el));
+}
+
+/* ═══════════════════════════════════════════════════════
+   FORM
+═══════════════════════════════════════════════════════ */
+function handleForm(e){
+  e.preventDefault();
+  const btn = e.target.querySelector('.f-sub');
+  btn.textContent = 'Consulta enviada — te contactamos pronto';
+  btn.style.background = '#2ecc71';
+  btn.style.color = '#fff';
+  btn.disabled = true;
+}
+</script>
+</body>
+</html>
